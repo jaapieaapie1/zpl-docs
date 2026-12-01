@@ -16,7 +16,7 @@ Create a key at [caretly.dev/console/keys](https://caretly.dev/console/keys). Se
   Use a **test** key. Labels get a TEST watermark, but renders are free, and test keys read your organisation's usage and billing just like live keys. An assistant may render a label more often than you expect.
 </Tip>
 
-With a live key, every label the assistant renders is billed, like any other request to `/render`.
+With a live key, every label the assistant renders counts like any other request to `/render`: the first 1,000 live labels each month are free, the rest are billed.
 
 ## Connect your assistant
 
@@ -126,4 +126,4 @@ Once connected, ask your assistant things like:
 
 ## Errors
 
-A request without a key, or with something that isn't a Caretly key, returns `401` with `WWW-Authenticate: Bearer`, before any tool runs. Errors from the renderer and the console, such as an expired key, a `402` for paused billing or a `429` rate limit, come back to the assistant as tool errors with the same message. See [Authentication](/authentication#errors).
+A request without a key, or with something that isn't a Caretly key, returns `401` with `WWW-Authenticate: Bearer`, before any tool runs. Errors from the renderer and the console, such as an expired key, a `402` for paused live keys or a `429` rate limit, come back to the assistant as tool errors with the same message. See [Authentication](/authentication#errors).

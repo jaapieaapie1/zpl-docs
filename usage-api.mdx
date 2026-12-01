@@ -34,13 +34,15 @@ curl "https://caretly.dev/console/api/v1/usage?month=2026-10" \
   "month": "2026-10",
   "live_labels": 6170,
   "free_labels": 0,
+  "allowance": { "labels": 1000, "used": 1000 },
+  "billable_labels": 5170,
   "test_labels": 500,
   "requests": 2253,
-  "estimated_cost": { "amount": 12.34, "currency": "EUR" }
+  "estimated_cost": { "amount": 10.34, "currency": "EUR" }
 }
 ```
 
-Leave out `month` for the current month. Months are calendar months in UTC. `free_labels` are the live labels rendered while your organisation had free access; they are never billed, also after the free access ends. The estimated cost is the other live labels times the price per label; your invoice is authoritative.
+Leave out `month` for the current month. Months are calendar months in UTC. `free_labels` are the live labels rendered while your organisation had free access; they are never billed, also after the free access ends. `allowance` shows how many of the month's 1,000 free live labels you've used. `billable_labels` are the other live labels beyond those 1,000, and the estimated cost is `billable_labels` times the price per label. Your invoice is authoritative.
 
 For a breakdown, use `/usage/daily` for labels per day and `/usage/keys` for labels and requests per key. They take the same `month` parameter.
 
@@ -104,13 +106,14 @@ done
 
 `/keys` lists your keys with their type, expiry and status (`active`, `expired` or `revoked`). It never returns tokens.
 
-`/billing` returns your subscription status, whether live keys can be used, and the price per label:
+`/billing` returns your subscription status, whether you have a working subscription or free access, the price per label and the free live labels per month. Without `billing_active`, live keys still render the first 1,000 labels of each month:
 
 ```json
 {
   "subscription_status": "active",
   "billing_active": true,
   "price_per_label": 0.002,
+  "free_labels_per_month": 1000,
   "currency": "EUR"
 }
 ```

@@ -208,7 +208,7 @@
             }
           },
           "402": {
-            "description": "Billing for the account is not active, so live keys are paused. Test keys keep working.",
+            "description": "Live keys are paused: the month's 1,000 free live labels are used and there is no active subscription, or billing for the account is not active. Test keys keep working.",
             "content": {
               "text/plain": {
                 "schema": {

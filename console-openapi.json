@@ -374,6 +374,8 @@
           "month",
           "live_labels",
           "free_labels",
+          "allowance",
+          "billable_labels",
           "test_labels",
           "requests",
           "estimated_cost"
@@ -392,6 +394,30 @@
             "type": "integer",
             "description": "Live labels rendered with free access: never billed, also after it ended.",
             "example": 0
+          },
+          "allowance": {
+            "type": "object",
+            "description": "The month's free live labels: the first 1,000 of every month, with or without a subscription. Labels rendered with free access don't count towards them.",
+            "required": [
+              "labels",
+              "used"
+            ],
+            "properties": {
+              "labels": {
+                "type": "integer",
+                "example": 1000
+              },
+              "used": {
+                "type": "integer",
+                "description": "At most `labels`.",
+                "example": 1000
+              }
+            }
+          },
+          "billable_labels": {
+            "type": "integer",
+            "description": "Live labels beyond the allowance, not rendered with free access: what the estimated cost is for.",
+            "example": 5170
           },
           "test_labels": {
             "type": "integer",
@@ -669,6 +695,7 @@
           "subscription_status",
           "billing_active",
           "price_per_label",
+          "free_labels_per_month",
           "currency"
         ],
         "properties": {
@@ -682,11 +709,16 @@
           },
           "billing_active": {
             "type": "boolean",
-            "description": "Whether live keys can be used."
+            "description": "Whether the organisation has a working subscription or free access. Without it, live keys still render the first `free_labels_per_month` live labels of each month."
           },
           "price_per_label": {
             "type": "number",
             "example": 0.002
+          },
+          "free_labels_per_month": {
+            "type": "integer",
+            "description": "Live labels free every calendar month (UTC), with or without a subscription.",
+            "example": 1000
           },
           "currency": {
             "type": "string",
