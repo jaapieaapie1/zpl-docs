@@ -1,7 +1,7 @@
 ---
-title: "Render ZPL labels to PDF or PNG with the HTTP API"
+title: "Render ZPL labels to PDF, PNG or SVG with the HTTP API"
 sidebarTitle: "Quickstart"
-description: "Send raw ZPL to the render endpoint and get back a vector PDF or PNG. Try it live in the playground with a ready-made example shipping label."
+description: "Send raw ZPL to the render endpoint and get back a vector PDF, a PNG or an SVG. Try it live in the playground with a ready-made example shipping label."
 openapi: "openapi.json POST /render"
 ---
 
@@ -17,7 +17,7 @@ export CARETLY_API_KEY="zpl_test_..."
 
 See [Authentication](/authentication) for live keys, billing and errors.
 
-Click **Try it** to render the example shipping label directly from this page. Paste your key in the authorization field, and set `format` to `png` to preview the label inline.
+Click **Try it** to render the example shipping label directly from this page. Paste your key in the authorization field, and set `format` to `png` or `svg` to preview the label inline.
 
 ## Example
 
@@ -32,6 +32,18 @@ curl -X POST "https://caretly.dev/render?format=pdf" \
 <Tip>
   Use `--data-binary` instead of `-d` so curl keeps the newlines in your ZPL intact.
 </Tip>
+
+## Output formats
+
+Choose the output with the `format` query parameter:
+
+| `format` | Content type | Output |
+| --- | --- | --- |
+| `pdf` (default) | `application/pdf` | A vector PDF with every label as a page. Text is selectable and searchable. |
+| `png` | `image/png` | One label as a black-and-white bitmap at the printer's resolution. |
+| `svg` | `image/svg+xml` | One label as a vector image, sized in millimetres. Text is drawn as outlines, so it looks the same in every browser and viewer, but you can't select it. |
+
+PNG and SVG show one label. Choose which with `page`, starting at 1. See [Multiple labels](/multiple-labels).
 
 Prefer a library over raw HTTP? The [client libraries](/clients/overview) for Rust, Go, Python, Node.js, PHP, C# and Java handle retries, idempotency and errors for you.
 

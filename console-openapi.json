@@ -576,7 +576,8 @@
             "type": "string",
             "enum": [
               "pdf",
-              "png"
+              "png",
+              "svg"
             ]
           },
           "at": {

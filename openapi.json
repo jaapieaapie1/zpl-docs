@@ -3,7 +3,7 @@
   "info": {
     "title": "Caretly API",
     "version": "1.0.0",
-    "description": "Render ZPL labels to vector PDF or PNG."
+    "description": "Render ZPL labels to vector PDF, PNG or SVG."
   },
   "servers": [
     {
@@ -14,19 +14,20 @@
     "/render": {
       "post": {
         "summary": "Render ZPL labels",
-        "description": "Send ZPL and receive the rendered labels. The body is either raw ZPL, or `multipart/form-data` with one or more ZPL files. Every `^XA…^XZ` becomes a page, and `^PQ` adds copies. A PDF contains every page; a PNG is one page, chosen with `page`. Requires an API key. Live keys are billed per label; test keys are free and watermark every label with TEST.",
+        "description": "Send ZPL and receive the rendered labels. The body is either raw ZPL, or `multipart/form-data` with one or more ZPL files. Every `^XA…^XZ` becomes a page, and `^PQ` adds copies. A PDF contains every page; a PNG or SVG is one page, chosen with `page`. Requires an API key. Live keys are billed per label; test keys are free and watermark every label with TEST.",
         "operationId": "render",
         "parameters": [
           {
             "name": "format",
             "in": "query",
             "required": false,
-            "description": "The output format. `pdf` contains every page; `png` is the single page chosen with `page`.",
+            "description": "The output format. `pdf` contains every page; `png` and `svg` are the single page chosen with `page`. An SVG is a vector image sized in millimetres, with text drawn as outlines.",
             "schema": {
               "type": "string",
               "enum": [
                 "pdf",
-                "png"
+                "png",
+                "svg"
               ],
               "default": "pdf"
             }
@@ -35,7 +36,7 @@
             "name": "page",
             "in": "query",
             "required": false,
-            "description": "For `format=png`: the page to render, starting at 1. Pages are counted across all files of a multipart request. Out of range returns 400.",
+            "description": "For `format=png` and `format=svg`: the page to render, starting at 1. Pages are counted across all files of a multipart request. Out of range returns 400.",
             "schema": {
               "type": "integer",
               "minimum": 1,
@@ -145,7 +146,7 @@
                 }
               },
               "X-Labels-Billed": {
-                "description": "Labels billed for this request: every page, including `^PQ` copies, for a live key; 1 for a PNG; 0 for a test key.",
+                "description": "Labels billed for this request: every page, including `^PQ` copies, for a live key; 1 for a PNG or SVG; 0 for a test key.",
                 "schema": {
                   "type": "integer"
                 }
@@ -171,6 +172,12 @@
                 }
               },
               "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/svg+xml": {
                 "schema": {
                   "type": "string",
                   "format": "binary"

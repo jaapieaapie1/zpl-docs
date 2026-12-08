@@ -4,7 +4,7 @@ sidebarTitle: "Multiple labels"
 description: "Render several labels, ^PQ copies, or a batch of ZPL files in a single request, optionally gzip-compressed."
 ---
 
-One request can render many labels. You get them back as one multi-page PDF, or as one page at a time as PNG.
+One request can render many labels. You get them back as one multi-page PDF, or one page at a time as PNG or SVG.
 
 ## Several labels in one body
 
@@ -41,9 +41,9 @@ curl -X POST "https://caretly.dev/render?format=pdf" \
   In Postman, set **Authorization → Bearer Token** to your API key. Then choose **Body → form-data**, add a row with key `file`, set its type to **File**, and repeat the row for every file.
 </Tip>
 
-## One page as PNG
+## One page as PNG or SVG
 
-PNG output is a single page. Choose it with `page`, starting at 1 and counted across all files:
+PNG and SVG output is a single page. Choose it with `page`, starting at 1 and counted across all files:
 
 ```bash
 curl -X POST "https://caretly.dev/render?format=png&page=2" \
@@ -51,6 +51,8 @@ curl -X POST "https://caretly.dev/render?format=png&page=2" \
   -F file=@first.zpl -F file=@second.zpl \
   -o page-2.png
 ```
+
+For SVG, use `format=svg` and save the response as `page-2.svg`. The `X-Page-Count` header still tells you how many pages the labels have, so you can request the others.
 
 ## Compressed uploads
 
